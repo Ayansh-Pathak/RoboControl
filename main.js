@@ -7,6 +7,15 @@ const angleDial = document.getElementById('angleDial');
 const angleDialFace = document.getElementById('angleDialFace');
 const angleDialNeedle = document.getElementById('angleDialNeedle');
 const angleDialDegrees = document.getElementById('angleDialDegrees');
+const leftArmAngleDial = document.getElementById('leftArmAngleDial');
+const leftArmAngleDialFace = document.getElementById('leftArmAngleDialFace');
+const leftArmAngleDialNeedle = document.getElementById('leftArmAngleDialNeedle');
+const leftArmAngleDialDegrees = document.getElementById('leftArmAngleDialDegrees');
+const rightArmAngleDial = document.getElementById('rightArmAngleDial');
+const rightArmAngleDialFace = document.getElementById('rightArmAngleDialFace');
+const rightArmAngleDialNeedle = document.getElementById('rightArmAngleDialNeedle');
+const rightArmAngleDialDegrees = document.getElementById('rightArmAngleDialDegrees');
+const speedInput = document.getElementById('speedInput');
 let connectedDevice = null;
 let uartRxCharacteristic = null;
 
@@ -107,12 +116,47 @@ angleDialFace.addEventListener('pointermove', event => {
     }
 });
 
+function setArmAngleFromPointer(event, dial, face) {
+    const bounds = face.getBoundingClientRect();
+    const centerX = bounds.right;
+    const centerY = bounds.top + bounds.height / 2;
+    const horizontal = (centerX - event.clientX) / bounds.width;
+    const vertical = (centerY - event.clientY) / (bounds.height / 2);
+    const degrees = Math.round(135 + Math.atan2(vertical, horizontal) * 90 / Math.PI);
+    dial.value = String(Math.max(90, Math.min(180, degrees)));
+    dial.dispatchEvent(new Event('input', { bubbles: true }));
+}
+
 [
-    ['upButton', 'FORWARD'],
-    ['downButton', 'BACKWARD'],
-    ['leftButton', 'LEFT'],
-    ['rightButton', 'RIGHT'],
-    ['stopButton', 'STOP']
+    [leftArmAngleDial, leftArmAngleDialFace, leftArmAngleDialNeedle, leftArmAngleDialDegrees],
+    [rightArmAngleDial, rightArmAngleDialFace, rightArmAngleDialNeedle, rightArmAngleDialDegrees]
+].forEach(([dial, face, needle, degrees]) => {
+    dial.addEventListener('input', () => {
+        degrees.textContent = `${dial.value}°`;
+        needle.style.transform = `translateY(-50%) rotate(${(Number(dial.value) - 135) * 2}deg)`;
+    });
+    dial.dispatchEvent(new Event('input'));
+
+    face.addEventListener('pointerdown', event => {
+        event.preventDefault();
+        face.setPointerCapture(event.pointerId);
+        setArmAngleFromPointer(event, dial, face);
+    });
+
+    face.addEventListener('pointermove', event => {
+        if (face.hasPointerCapture(event.pointerId)) {
+            setArmAngleFromPointer(event, dial, face);
+        }
+    });
+});
+
+[
+    ['upButton', 'FORWARD\n'],
+    ['downButton', 'BACKWARD\n'],
+    ['leftButton', 'LEFT\n'],
+    ['rightButton', 'RIGHT\n'],
+    ['stopButton', 'STOP\n'],
+    ['pushButton', 'PuPl\n']
 ].forEach(([buttonId, command]) => {
     document.getElementById(buttonId).addEventListener('click', () => {
         sendCommand(command);
@@ -138,7 +182,10 @@ document.addEventListener('keydown', event => {
 });
 
 document.getElementById('goButton').addEventListener('click', () => {
-    sendCommand(`${angleDial.value} GO`);
+    const speed = Number(speedInput.value);
+    const speedPercentage = Number.isFinite(speed) ? Math.max(0, Math.min(100, Math.round(speed))) : 0;
+    speedInput.value = String(speedPercentage);
+    sendCommand(`${angleDial.value},${leftArmAngleDial.value},${rightArmAngleDial.value},${speedPercentage},GO\n`);
 });
 
 async function restoreSelectedDevice() {

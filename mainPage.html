@@ -78,6 +78,87 @@
             min-width: 4ch;
             text-align: center;
         }
+        #armAngleDials{
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            width: min(100%, 660px);
+            margin: 0 auto 12px;
+        }
+        .armAngleDialControl{
+            box-sizing: border-box;
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+        .armAngleDial{
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+        .armAngleDialFace{
+            position: relative;
+            box-sizing: border-box;
+            width: clamp(60px, 14vw, 80px);
+            aspect-ratio: 1 / 2;
+            border: 8px solid #d0cece;
+            border-right: 0;
+            clip-path: ellipse(100% 50% at 100% 50%);
+            background-color: #d0cece;
+            cursor: pointer;
+            touch-action: none;
+        }
+        .armAngleDial:focus-visible + .armAngleDialFace{
+            outline: 2px solid #168b8b;
+            outline-offset: 4px;
+        }
+        .armAngleDialNeedle{
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 72%;
+            height: 4px;
+            border-radius: 4px;
+            background-color: #168b8b;
+            transform: translateY(-50%) rotate(90deg);
+            transform-origin: 100% 50%;
+        }
+        .armAngleDialHub{
+            position: absolute;
+            top: 50%;
+            right: 0;
+            width: 14px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: #168b8b;
+            transform: translate(50%, -50%);
+        }
+        .armAngleDialDegrees{
+            min-width: 4ch;
+            text-align: center;
+        }
+        #speedControl{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: min(100%, 660px);
+            margin: 0 auto 12px;
+        }
+        #speedInput{
+            box-sizing: border-box;
+            width: 80px;
+        }
         #connectionPanel{
             display: flex;
             flex-direction: column;
@@ -177,6 +258,9 @@
             body{
                 padding: 16px 8px;
             }
+            #armAngleDials{
+                gap: 8px;
+            }
             #controls{
                 grid-template-columns: 9% 9% 9% 9% 3% 29% 3% 29%;
                 aspect-ratio: 1 / 0.38;
@@ -217,6 +301,31 @@
             </div>
             <output id="angleDialDegrees" for="angleDial">0°</output>
         </div>
+        <div id="armAngleDials">
+            <div class="armAngleDialControl">
+                <label for="leftArmAngleDial">Left arm angle</label>
+                <input id="leftArmAngleDial" class="armAngleDial" type="range" min="90" max="180" step="1" value="180">
+                <div id="leftArmAngleDialFace" class="armAngleDialFace" aria-hidden="true">
+                    <div id="leftArmAngleDialNeedle" class="armAngleDialNeedle"></div>
+                    <div class="armAngleDialHub"></div>
+                </div>
+                <output id="leftArmAngleDialDegrees" class="armAngleDialDegrees" for="leftArmAngleDial">180°</output>
+            </div>
+            <div class="armAngleDialControl">
+                <label for="rightArmAngleDial">Right arm angle</label>
+                <input id="rightArmAngleDial" class="armAngleDial" type="range" min="90" max="180" step="1" value="180">
+                <div id="rightArmAngleDialFace" class="armAngleDialFace" aria-hidden="true">
+                    <div id="rightArmAngleDialNeedle" class="armAngleDialNeedle"></div>
+                    <div class="armAngleDialHub"></div>
+                </div>
+                <output id="rightArmAngleDialDegrees" class="armAngleDialDegrees" for="rightArmAngleDial">180°</output>
+            </div>
+        </div>
+        <div id="speedControl">
+            <label for="speedInput">Speed</label>
+            <input id="speedInput" type="number" min="0" max="100" step="1" value="100" inputmode="numeric">
+            <span aria-hidden="true">%</span>
+        </div>
         <div id="controls">
             <button id="upButton" type="button" aria-label="Up"><svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M35 30 Q50 0 65 30 L85 70 Q100 100 70 100 H30 Q0 100 15 70 Z" /></svg></button>
             <button id="downButton" type="button" aria-label="Down"><svg aria-hidden="true" focusable="false" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M30 0 H70 Q100 0 85 30 L65 70 Q50 100 35 70 L15 30 Q0 0 30 0 Z" /></svg></button>
@@ -225,6 +334,7 @@
             <button id="goButton" type="button" aria-label="Go"></button>
             <button id="stopButton" type="button" aria-label="Stop"></button>
         </div>
+        <button id="pushButton" type="button">Push</button>
     </section>
     <script src="main.js">
     </script>
