@@ -18,6 +18,7 @@ const rightArmAngleDialDegrees = document.getElementById('rightArmAngleDialDegre
 const speedInput = document.getElementById('speedInput');
 let connectedDevice = null;
 let uartRxCharacteristic = null;
+let commandQueue = Promise.resolve();
 
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('service-worker.js').catch(error => {
@@ -67,32 +68,36 @@ async function connectToDevice(device) {
     }
 }
 
-async function sendCommand(command) {
-    if (!connectedDevice || !connectedDevice.gatt.connected || !uartRxCharacteristic) {
-        setConnectionStatus('Connect or reconnect the micro:bit before sending a command.');
-        return;
-    }
-
-    try {
-        const data = new TextEncoder().encode(command);
-        if (typeof uartRxCharacteristic.writeValueWithResponse === 'function') {
-            await uartRxCharacteristic.writeValueWithResponse(data);
-        } else if (typeof uartRxCharacteristic.writeValueWithoutResponse === 'function') {
-            await uartRxCharacteristic.writeValueWithoutResponse(data);
-        } else {
-            await uartRxCharacteristic.writeValue(data);
+function sendCommand(command) {
+    commandQueue = commandQueue.then(async () => {
+        if (!connectedDevice || !connectedDevice.gatt.connected || !uartRxCharacteristic) {
+            setConnectionStatus('Connect or reconnect the micro:bit before sending a command.');
+            return;
         }
-        setConnectionStatus(`Sent: ${command}`);
-    } catch (error) {
-        const reason = error && error.message ? ` ${error.message}` : '';
-        setConnectionStatus(`Could not send the command.${reason}`);
-    }
+
+        try {
+            const data = new TextEncoder().encode(command);
+            if (typeof uartRxCharacteristic.writeValueWithResponse === 'function') {
+                await uartRxCharacteristic.writeValueWithResponse(data);
+            } else if (typeof uartRxCharacteristic.writeValueWithoutResponse === 'function') {
+                await uartRxCharacteristic.writeValueWithoutResponse(data);
+            } else {
+                await uartRxCharacteristic.writeValue(data);
+            }
+            setConnectionStatus(`Sent: ${command}`);
+        } catch (error) {
+            const reason = error && error.message ? ` ${error.message}` : '';
+            setConnectionStatus(`Could not send the command.${reason}`);
+        }
+    });
+    return commandQueue;
 }
 
 angleDial.addEventListener('input', () => {
     angleDialDegrees.textContent = `${angleDial.value}°`;
     angleDialNeedle.style.transform = `translateX(-50%) rotate(${angleDial.value}deg)`;
 });
+angleDial.dispatchEvent(new Event('input'));
 
 function setAngleFromPointer(event) {
     const bounds = angleDialFace.getBoundingClientRect();
@@ -100,7 +105,7 @@ function setAngleFromPointer(event) {
     const centerY = bounds.top + bounds.height / 2;
     const radians = Math.atan2(event.clientX - centerX, centerY - event.clientY);
     const degrees = Math.round((radians * 180 / Math.PI + 360) % 360);
-    angleDial.value = String(degrees);
+    angleDial.value = String(Math.max(40, Math.min(140, degrees)));
     angleDial.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
@@ -121,9 +126,9 @@ function setArmAngleFromPointer(event, dial, face) {
     const centerX = bounds.right;
     const centerY = bounds.top + bounds.height / 2;
     const horizontal = (centerX - event.clientX) / bounds.width;
-    const vertical = (centerY - event.clientY) / (bounds.height / 2);
-    const degrees = Math.round(135 + Math.atan2(vertical, horizontal) * 90 / Math.PI);
-    dial.value = String(Math.max(90, Math.min(180, degrees)));
+    const vertical = (event.clientY - centerY) / (bounds.height / 2);
+    const degrees = Math.round(90 + Math.atan2(vertical, horizontal) * 180 / Math.PI);
+    dial.value = String(Math.max(0, Math.min(180, degrees)));
     dial.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
@@ -133,7 +138,7 @@ function setArmAngleFromPointer(event, dial, face) {
 ].forEach(([dial, face, needle, degrees]) => {
     dial.addEventListener('input', () => {
         degrees.textContent = `${dial.value}°`;
-        needle.style.transform = `translateY(-50%) rotate(${(Number(dial.value) - 135) * 2}deg)`;
+        needle.style.transform = `translateY(-50%) rotate(${Number(dial.value) - 90}deg)`;
     });
     dial.dispatchEvent(new Event('input'));
 
@@ -156,7 +161,13 @@ function setArmAngleFromPointer(event, dial, face) {
     ['leftButton', 'LEFT\n'],
     ['rightButton', 'RIGHT\n'],
     ['stopButton', 'STOP\n'],
-    ['pushButton', 'PuPl\n']
+    ['leftPushButton', 'LJ\n'],
+    ['rightPushButton', 'RJ\n'],
+    ['armUpButton', 'ARM_UP\n'],
+    ['armDownButton', 'ARM_DOWN\n'],
+    ['handsFlatButton', 'HANDS_FLAT\n'],
+    ['handsUprightButton', 'HANDS_UPRIGHT\n'],
+    ['punchButton', 'PUNCH\n']
 ].forEach(([buttonId, command]) => {
     document.getElementById(buttonId).addEventListener('click', () => {
         sendCommand(command);

@@ -294,31 +294,31 @@
     <section aria-label="Robot controls">
         <div id="angleDialControl">
             <label for="angleDial">Angle</label>
-            <input id="angleDial" type="range" min="0" max="360" step="1" value="0">
+            <input id="angleDial" type="range" min="40" max="140" step="1" value="90">
             <div id="angleDialFace" aria-hidden="true">
                 <div id="angleDialNeedle"></div>
                 <div id="angleDialHub"></div>
             </div>
-            <output id="angleDialDegrees" for="angleDial">0°</output>
+            <output id="angleDialDegrees" for="angleDial">90°</output>
         </div>
         <div id="armAngleDials">
             <div class="armAngleDialControl">
                 <label for="leftArmAngleDial">Left arm angle</label>
-                <input id="leftArmAngleDial" class="armAngleDial" type="range" min="90" max="180" step="1" value="180">
+                <input id="leftArmAngleDial" class="armAngleDial" type="range" min="0" max="180" step="1" value="0">
                 <div id="leftArmAngleDialFace" class="armAngleDialFace" aria-hidden="true">
                     <div id="leftArmAngleDialNeedle" class="armAngleDialNeedle"></div>
                     <div class="armAngleDialHub"></div>
                 </div>
-                <output id="leftArmAngleDialDegrees" class="armAngleDialDegrees" for="leftArmAngleDial">180°</output>
+                <output id="leftArmAngleDialDegrees" class="armAngleDialDegrees" for="leftArmAngleDial">0°</output>
             </div>
             <div class="armAngleDialControl">
                 <label for="rightArmAngleDial">Right arm angle</label>
-                <input id="rightArmAngleDial" class="armAngleDial" type="range" min="90" max="180" step="1" value="180">
+                <input id="rightArmAngleDial" class="armAngleDial" type="range" min="0" max="180" step="1" value="0">
                 <div id="rightArmAngleDialFace" class="armAngleDialFace" aria-hidden="true">
                     <div id="rightArmAngleDialNeedle" class="armAngleDialNeedle"></div>
                     <div class="armAngleDialHub"></div>
                 </div>
-                <output id="rightArmAngleDialDegrees" class="armAngleDialDegrees" for="rightArmAngleDial">180°</output>
+                <output id="rightArmAngleDialDegrees" class="armAngleDialDegrees" for="rightArmAngleDial">0°</output>
             </div>
         </div>
         <div id="speedControl">
@@ -334,7 +334,13 @@
             <button id="goButton" type="button" aria-label="Go"></button>
             <button id="stopButton" type="button" aria-label="Stop"></button>
         </div>
-        <button id="pushButton" type="button">Push</button>
+        <button id="leftPushButton" type="button">Left Push</button>
+        <button id="rightPushButton" type="button">Right Push</button>
+        <button id="armUpButton" type="button">Arm Up</button>
+        <button id="armDownButton" type="button">Arm Down</button>
+        <button id="handsFlatButton" type="button">Hands Flat</button>
+        <button id="handsUprightButton" type="button">Hands Upright</button>
+        <button id="punchButton" type="button">Punch</button>
     </section>
     <script src="main.js">
     </script>

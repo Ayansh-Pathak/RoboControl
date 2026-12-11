@@ -1,0 +1,128 @@
+```typescript
+let angleDialDegrees:number = 90;
+let leftArmAngleDialDegrees:number = 0;
+let rightArmAngleDialDegrees:number = 0;
+let speed:number = 100;
+let command:string = "STOP";
+
+function parseCommandValue(value: string, minimum: number, maximum: number, fallback: number): number {
+    let parsedValue = parseInt(value);
+    if (isNaN(parsedValue)) {
+        return fallback;
+    }
+    return Math.constrain(parsedValue, minimum, maximum);
+}
+
+bluetooth.startUartService();
+
+bluetooth.onUartDataReceived(serial.delimiters(Delimiters.NewLine), function () {
+let rawData = bluetooth.uartReadUntil(serial.delimiters(Delimiters.NewLine)).trim();
+let cmd = rawData.split(",");
+
+    if (cmd.length >= 5) {
+        angleDialDegrees = parseCommandValue(cmd[0], 40, 140, angleDialDegrees);
+        leftArmAngleDialDegrees = parseCommandValue(cmd[1], 0, 180, leftArmAngleDialDegrees);
+        rightArmAngleDialDegrees = parseCommandValue(cmd[2], 0, 180, rightArmAngleDialDegrees);
+        speed = parseCommandValue(cmd[3], 0, 100, speed);
+        command = cmd[4].trim();
+    } else {
+        command = cmd[0].trim();
+    }
+
+    pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
+    pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
+    pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+
+    let forwardSpeed = Math.map(speed, 0, 100, 90, 180);
+    let reverseSpeed = Math.map(speed, 0, 100, 90, 0);
+
+    switch (command) {
+        case "FORWARD":
+            pins.servoWritePin(AnalogPin.P0, forwardSpeed);
+            pins.servoWritePin(AnalogPin.P1, reverseSpeed);
+            break;
+        case "BACKWARD":
+            pins.servoWritePin(AnalogPin.P0, reverseSpeed);
+            pins.servoWritePin(AnalogPin.P1, forwardSpeed);
+            break;
+        case "LEFT":
+            pins.servoWritePin(AnalogPin.P0, reverseSpeed);
+            pins.servoWritePin(AnalogPin.P1, reverseSpeed);
+            break;
+        case "RIGHT":
+            pins.servoWritePin(AnalogPin.P0, forwardSpeed);
+            pins.servoWritePin(AnalogPin.P1, forwardSpeed);
+            break;
+        case "STOP":
+            pins.servoWritePin(AnalogPin.P0, 90);
+            pins.servoWritePin(AnalogPin.P1, 90);
+            break;
+        case "GO":
+            break;
+        case "ARM_UP":
+            angleDialDegrees = 140;
+            pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
+            break;
+        case "ARM_DOWN":
+            angleDialDegrees = 40;
+            pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
+            break;
+        case "HANDS_FLAT":
+            leftArmAngleDialDegrees = 90;
+            rightArmAngleDialDegrees = 90;
+            pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+            break;
+        case "HANDS_UPRIGHT":
+            leftArmAngleDialDegrees = 0;
+            rightArmAngleDialDegrees = 0;
+            pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+            break;
+        case "LJ":
+            pins.servoWritePin(AnalogPin.P14, 90);
+            pins.servoWritePin(AnalogPin.P13, 180);
+            basic.pause(500);
+            pins.servoWritePin(AnalogPin.P13, 0);
+            pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
+            break;
+        case "RJ":
+            pins.servoWritePin(AnalogPin.P12, 90);
+            pins.servoWritePin(AnalogPin.P8, 180);
+            basic.pause(500);
+            pins.servoWritePin(AnalogPin.P8, 0);
+            pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+            break;
+        case "PUNCH":
+            pins.servoWritePin(AnalogPin.P8, 180);
+            pins.servoWritePin(AnalogPin.P13, 180);
+            basic.pause(600);
+            pins.servoWritePin(AnalogPin.P8, 0);
+            pins.servoWritePin(AnalogPin.P13, 0);
+            break;
+        default:
+            pins.servoWritePin(AnalogPin.P0, 90);
+            pins.servoWritePin(AnalogPin.P1, 90);
+            led.setBrightness(255);
+            basic.showLeds(`
+                # . . . #
+                . # . # .
+                . . # . .
+                . # . # .
+                # . . . #
+            `);
+            basic.pause(500);
+            basic.clearScreen();
+            break;
+    }
+});
+
+bluetooth.onBluetoothDisconnected(function () {
+pins.servoWritePin(AnalogPin.P0, 90);
+pins.servoWritePin(AnalogPin.P1, 90);
+pins.servoWritePin(AnalogPin.P8, 0);
+pins.servoWritePin(AnalogPin.P13, 0);
+});
+
+
+```

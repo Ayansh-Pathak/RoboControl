@@ -1,17 +1,17 @@
 
-1. Complete Shopping List & Estimated Total (~₹3,160)
+1. Complete Shopping List & Estimated Total (~₹3,240)
 
 Ask an adult to help order these items from a single store (such as Robocraze, Robu.in, or Quartz Components) to bundle shipping:
 • 1x BBC micro:bit V2 Go Bundle (or Standalone Board): ~₹2,150 (~₹2,731–₹2,815 on Robocraze) — The robot's brain with built-in Bluetooth.
-• 1x Micro:bit IO Expansion Board (e.g., Robotbit IOBIT V2.0): ~₹320 (~₹422 on Robocraze) — Lets you plug in all 7 servos with zero soldering (verify it has a power input port and at least 7 servo pin rows).
+• 1x Micro:bit IO Expansion Board (e.g., Robotbit IOBIT V2.0): ~₹320 (~₹422 on Robocraze) — Lets you plug in all 8 servos with zero soldering (verify it has a power input port and at least 8 servo outputs, including P15).
 • 2x TowerPro SG90 360-Degree Continuous Rotation Servos: ~₹190 for 2 (~₹140 each on Robu.in) — Left and right drive wheels. (Must say 360-degree!)
-• 5x TowerPro SG90 180-Degree Standard Micro Servos: ~₹410 for 5 (~₹99–₹182 each on Robocraze) — 1 for the shared arm lift + 2 for the left/right pistons + 2 for the left/right turning hands. (Buy 6 if you want independent left/right arm height).
-• 1x 4xAA Battery Holder with Switch / Wires: ~₹40 (~₹33–₹45 on Robocraze) — Powers all 7 servos.
+• 6x TowerPro SG90 180-Degree Standard Micro Servos: ~₹490 for 6 (bundle estimate; check current seller pricing) — 2 for independent left/right arm lifts + 2 for the left/right pistons + 2 for the left/right turning hands.
+• 1x 4xAA Battery Holder with Switch / Wires: ~₹40 (~₹33–₹45 on Robocraze) — Powers all 8 servos.
 • 2x Servo Wheels (65mm Plastic Wheels for SG90): ~₹50 for 2 — Snaps onto the 360° wheel servos.
 Free Household Craft Items:
 • 1 Medium Cardboard Box (shoebox or delivery box) for the chassis and rear tray.
 • 4 Plastic Straws (2 wide straws + 2 thinner straws or wooden skewers) for the two sliding pistons.
-• 4 Popsicle Sticks for the two lifting boom arms + 1 extra stick (or stiff cardboard strip) to bridge both arms together.
+• 4 Popsicle Sticks for the two lifting boom arms; do not bridge the arms together because each has its own lift servo.
 • 1 Smooth Marble or Plastic Bottle Cap for the front sliding wheel.
 • 2 Paperclips, Clear Tape, Hot Glue (ask an adult for help!), and 4x fresh AA Batteries.
 
@@ -24,8 +24,8 @@ Step A: Build the Wheeled Base & Rear Tray
 4. Build the Tray & Counterweight: Tape the 4xAA battery holder onto the very back top edge of the robot. Glue a shallow cardboard box lid over it to act as a carrying tray and counterweight so the two front arms do not tip the robot forward.
 Step B: Build the Dual Height-Adjustable Arms ("Shoulders")
 1. Make Two Boom Arms: Glue two popsicle sticks together side-by-side to make the Right Boom Arm (~12 cm long). Repeat with two more sticks to make the Left Boom Arm (~12 cm long).
-2. Mount the Lift Servo: Glue one 180-degree servo sideways near the front right corner so its spinning arm points out to the side like a clock hand. Glue the back end of the Right Boom Arm onto this servo's spinning horn.
-3. Link Both Arms Together: Glue a stiff cardboard hinge (or a loose paperclip pivot) on the front left corner so the Left Boom Arm tilts up and down freely at the same height. Glue a lightweight popsicle-stick crossbar connecting the middle of the Left Boom Arm to the Right Boom Arm so one lift servo raises and lowers both arms together. (If you bought a 6th 180° servo, mount it on the front left corner instead of using a crossbar).
+2. Mount the Right Lift Servo: Glue one 180-degree servo sideways near the front right corner so its spinning arm points out to the side like a clock hand. Glue the back end of the Right Boom Arm onto this servo's spinning horn.
+3. Mount the Left Lift Servo: Glue the sixth 180-degree servo sideways near the front left corner, oriented to move the Left Boom Arm. Glue the back end of the Left Boom Arm onto this servo's spinning horn. Do not connect the arms with a crossbar; each lift servo should move its own arm independently.
 Step C: Build Both Pistons & Turning Hands ("Forearms & Wrists")
 Repeat these steps on both the Left and Right Boom Arms:
 1. Mount the Piston Servos: Tape one 180-degree servo flat near the back of the Right Boom Arm, and another 180-degree servo flat near the back of the Left Boom Arm.
@@ -36,14 +36,15 @@ Repeat these steps on both the Left and Right Boom Arms:
 
 1. Insert the micro:bit: Push the BBC micro:bit V2 firmly into the slot on the IO Expansion Board (LEDs facing up) and tape the board to the middle of the chassis.
 2. Connect Power: Wire the 4xAA battery pack into the power terminal/port on the IO Expansion Board and switch it ON.
-3. Plug in all 7 Servos: Match wire colors (Brown = Ground/Black, Red = 5V/Middle, Orange = Signal/Yellow) to these exact pins:
+3. Plug in all 8 Servos: Match wire colors (Brown = Ground/Black, Red = 5V/Middle, Orange = Signal/Yellow) to these exact pins:
 	• Pin 0: Left Wheel (360° servo)
 	• Pin 1: Right Wheel (360° servo)
-	• Pin 2: Main Arm Lift (180° servo)
+	• Pin 2: Right Arm Lift (180° servo)
 	• Pin 8: Right Piston Puncher (180° servo)
 	• Pin 12: Right Turning Hand (180° servo)
 	• Pin 13: Left Piston Puncher (180° servo)
 	• Pin 14: Left Turning Hand (180° servo)
+	• Pin 15: Left Arm Lift (180° servo)
 
 4. Coding the Bluetooth Remote Control
 
@@ -63,9 +64,13 @@ Drive Controls (Phone D-Pad)
 • on gamepad button released (add for Up, Down, Left, Right):
 	• servo write pin P0 to 90 and servo write pin P1 to 90 (Stop wheels)
 Dual Arm, Hand & Piston Controls (Phone Buttons A, B, C, D)
-• Button A (Lift Both Arms Up):
+• Button A (Raise the Left Arm):
+	• servo write pin P15 to 140
+• on gamepad button A released:
+	• servo write pin P15 to 40
+• Button B (Raise the Right Arm):
 	• servo write pin P2 to 140
-• Button B (Lower Both Arms Down):
+• on gamepad button B released:
 	• servo write pin P2 to 40
 • Button C (Turn Both Hands Flat/Sideways):
 	• servo write pin P12 to 90 and servo write pin P14 to 90 (Add a second press or another button set to 0 / 180 to rotate hands back)
@@ -75,12 +80,12 @@ Dual Arm, Hand & Piston Controls (Phone Buttons A, B, C, D)
 	• servo write pin P8 to 0 and servo write pin P13 to 0 (Pull both back in)
 5. Download the .hex file onto the micro:bit using the USB cable.
 
-5. Driving Your Robot from Your Phone
+6. Driving Your Robot from Your Phone
 
 1. Install the free micro:bit Blue app (Android) or Bitty Controller app (iOS).
 2. Turn on Bluetooth on your phone and flip the robot's 4xAA battery switch ON.
 3. Open the app, tap Scan / Connect, and select your micro:bit.
-4. Open the Gamepad screen to drive around, raise or lower both arms together, rotate both hands, and fire a double-piston punch.
+4. Open the Gamepad screen to drive around, raise and lower each arm independently, rotate both hands, and fire a double-piston punch.
 Would you like code to make Button C and Button D punch the left and right hands one at a time (alternating jabs) instead of punching both together?
 
 
@@ -89,9 +94,13 @@ To make your robot throw left and right punches one at a time, update your MakeC
 Updated MakeCode Blocks (Alternating Left & Right Punches)
 
 Keep your D-Pad blocks the same for driving, and replace the A, B, C, D button blocks with these:
-• Button A (Lift Both Arms Up):
+• Button A (Raise the Left Arm):
+	• servo write pin P15 to 140
+	• on gamepad button A released:
+	• servo write pin P15 to 40
+• Button B (Raise the Right Arm):
 	• servo write pin P2 to 140
-• Button B (Lower Both Arms Down):
+	• on gamepad button B released:
 	• servo write pin P2 to 40
 • Button C (Left Jab!):
 	• servo write pin P13 to 180 (Push Left Piston out)
@@ -106,4 +115,4 @@ How to Still Rotate Both Hands (P12 and P14)
 
 Since Buttons C and D are now used for left and right punches, map the turning hands to the micro:bit's physical buttons or gamepad release events:
 • Option 1 (Automatic Hand Twist on Every Punch): Inside Button C, add servo write pin P14 to 90 before the pause and servo write pin P14 to 0 after the pause so the hand turns sideways as it punches! Do the same for Button D using pin P12.
-• Option 2 (Toggle Hand Angle on Button A/B Release): Add an on gamepad button A released block to set both P12 and P14 to 90 (hands flat), and on gamepad button B released to set both P12 and P14 to 0 (hands upright).
+• Option 2 (Separate Hand Controls): If your app supports unused gamepad buttons, map those to set P12 and P14 to 90 (hands flat) or 0 (hands upright). Do not reuse A/B release events, because those now lower the left/right arms.
