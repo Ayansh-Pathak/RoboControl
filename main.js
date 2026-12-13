@@ -163,11 +163,11 @@ function setArmAngleFromPointer(event, dial, face) {
     ['stopButton', 'STOP\n'],
     ['leftPushButton', 'LJ\n'],
     ['rightPushButton', 'RJ\n'],
-    ['armUpButton', 'ARM_UP\n'],
-    ['armDownButton', 'ARM_DOWN\n'],
-    ['handsFlatButton', 'HANDS_FLAT\n'],
-    ['handsUprightButton', 'HANDS_UPRIGHT\n'],
-    ['punchButton', 'PUNCH\n']
+    ['armUpButton', 'AU\n'],
+    ['armDownButton', 'AD\n'],
+    ['handsFlatButton', 'HF\n'],
+    ['handsUprightButton', 'HU\n'],
+    ['punchButton', 'PNCH\n']
 ].forEach(([buttonId, command]) => {
     document.getElementById(buttonId).addEventListener('click', () => {
         sendCommand(command);

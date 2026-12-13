@@ -59,21 +59,21 @@ let cmd = rawData.split(",");
             break;
         case "GO":
             break;
-        case "ARM_UP":
+        case "AU":
             angleDialDegrees = 140;
             pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
             break;
-        case "ARM_DOWN":
+        case "AD":
             angleDialDegrees = 40;
             pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
             break;
-        case "HANDS_FLAT":
+        case "HF":
             leftArmAngleDialDegrees = 90;
             rightArmAngleDialDegrees = 90;
             pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
             pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
             break;
-        case "HANDS_UPRIGHT":
+        case "HU":
             leftArmAngleDialDegrees = 0;
             rightArmAngleDialDegrees = 0;
             pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
@@ -93,7 +93,7 @@ let cmd = rawData.split(",");
             pins.servoWritePin(AnalogPin.P8, 0);
             pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
             break;
-        case "PUNCH":
+        case "PNCH":
             pins.servoWritePin(AnalogPin.P8, 180);
             pins.servoWritePin(AnalogPin.P13, 180);
             basic.pause(600);

@@ -65,3 +65,19 @@ button:disabled{
     padding: 8px;
     resize: vertical;
 }
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #f2f2f2;
+    font-size: 13px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    color: #5f6368;
+    box-sizing: border-box;
+    z-index: 10;
+}
