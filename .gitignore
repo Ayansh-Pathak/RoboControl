@@ -2,4 +2,7 @@
 .idea/
 AGENTS.md
 Gemini.md
-saved.md
+desktop.ini
+qodana.yaml
+.env
+qodana.sarif.json

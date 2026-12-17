@@ -30,8 +30,8 @@ let cmd = rawData.split(",");
     }
 
     pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
-    pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
-    pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+    pins.servoWritePin(AnalogPin.P15, leftArmAngleDialDegrees);
+    pins.servoWritePin(AnalogPin.P13, rightArmAngleDialDegrees);
 
     let forwardSpeed = Math.map(speed, 0, 100, 90, 180);
     let reverseSpeed = Math.map(speed, 0, 100, 90, 0);
@@ -62,43 +62,45 @@ let cmd = rawData.split(",");
         case "AU":
             angleDialDegrees = 140;
             pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
+            pins.servoWritePin(AnalogPin.P16, angleDialDegrees);
             break;
         case "AD":
             angleDialDegrees = 40;
             pins.servoWritePin(AnalogPin.P2, angleDialDegrees);
+            pins.servoWritePin(AnalogPin.P16, angleDialDegrees);
             break;
         case "HF":
             leftArmAngleDialDegrees = 90;
             rightArmAngleDialDegrees = 90;
-            pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
-            pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P15, leftArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P13, rightArmAngleDialDegrees);
             break;
         case "HU":
             leftArmAngleDialDegrees = 0;
             rightArmAngleDialDegrees = 0;
-            pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
-            pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P15, leftArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P13, rightArmAngleDialDegrees);
             break;
         case "LJ":
-            pins.servoWritePin(AnalogPin.P14, 90);
-            pins.servoWritePin(AnalogPin.P13, 180);
+            pins.servoWritePin(AnalogPin.P15, 90);
+            pins.servoWritePin(AnalogPin.P14, 180);
             basic.pause(500);
-            pins.servoWritePin(AnalogPin.P13, 0);
-            pins.servoWritePin(AnalogPin.P14, leftArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P14, 0);
+            pins.servoWritePin(AnalogPin.P15, leftArmAngleDialDegrees);
             break;
         case "RJ":
-            pins.servoWritePin(AnalogPin.P12, 90);
-            pins.servoWritePin(AnalogPin.P8, 180);
+            pins.servoWritePin(AnalogPin.P13, 90);
+            pins.servoWritePin(AnalogPin.P12, 180);
             basic.pause(500);
-            pins.servoWritePin(AnalogPin.P8, 0);
-            pins.servoWritePin(AnalogPin.P12, rightArmAngleDialDegrees);
+            pins.servoWritePin(AnalogPin.P12, 0);
+            pins.servoWritePin(AnalogPin.P13, rightArmAngleDialDegrees);
             break;
         case "PNCH":
-            pins.servoWritePin(AnalogPin.P8, 180);
-            pins.servoWritePin(AnalogPin.P13, 180);
+            pins.servoWritePin(AnalogPin.P12, 180);
+            pins.servoWritePin(AnalogPin.P14, 180);
             basic.pause(600);
-            pins.servoWritePin(AnalogPin.P8, 0);
-            pins.servoWritePin(AnalogPin.P13, 0);
+            pins.servoWritePin(AnalogPin.P12, 0);
+            pins.servoWritePin(AnalogPin.P14, 0);
             break;
         default:
             pins.servoWritePin(AnalogPin.P0, 90);
@@ -120,8 +122,8 @@ let cmd = rawData.split(",");
 bluetooth.onBluetoothDisconnected(function () {
 pins.servoWritePin(AnalogPin.P0, 90);
 pins.servoWritePin(AnalogPin.P1, 90);
-pins.servoWritePin(AnalogPin.P8, 0);
-pins.servoWritePin(AnalogPin.P13, 0);
+pins.servoWritePin(AnalogPin.P12, 0);
+pins.servoWritePin(AnalogPin.P14, 0);
 });
 
 

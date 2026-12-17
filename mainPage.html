@@ -7,12 +7,32 @@
     <style>
         body{
             box-sizing: border-box;
-            display: flex;
-            flex-direction: column;
             min-height: 100vh;
             margin: 0;
-            padding: 27px 16px;
-            background-color: #fff;
+            padding: 24px;
+            background-color: rgba(22, 189, 189, 0.817);
+            font-family: Arial, sans-serif;
+        }
+        button:disabled{
+            cursor: wait;
+        }
+        #connectionPanel{
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            width: min(100%, 660px);
+            margin: 0 auto 24px;
+            padding: 16px;
+            box-sizing: border-box;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.9);
+        }
+        #connectionPanel[hidden]{
+            display: none;
+        }
+        #connectionPanel p{
+            margin: 0;
         }
         section[aria-label="Robot controls"]{
             width: 100%;
@@ -159,14 +179,6 @@
             box-sizing: border-box;
             width: 80px;
         }
-        #connectionPanel{
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 8px;
-            width: min(100%, 660px);
-            margin: 0 auto 24px;
-        }
         #connectionStatus{
             margin: 0;
         }
@@ -255,9 +267,6 @@
             background-image: url('assets/button images/stop.svg');
         }
         @media (max-width: 600px){
-            body{
-                padding: 16px 8px;
-            }
             #armAngleDials{
                 gap: 8px;
             }
@@ -334,15 +343,15 @@
             <button id="goButton" type="button" aria-label="Go"></button>
             <button id="stopButton" type="button" aria-label="Stop"></button>
         </div>
-        <button id="leftPushButton" type="button">Left Push</button>
-        <button id="rightPushButton" type="button">Right Push</button>
-        <button id="armUpButton" type="button">Arm Up</button>
-        <button id="armDownButton" type="button">Arm Down</button>
-        <button id="handsFlatButton" type="button">Hands Flat</button>
-        <button id="handsUprightButton" type="button">Hands Upright</button>
-        <button id="punchButton" type="button">Punch</button>
+        <button id="leftPushButton" type="button" style="background-color: yellow">Left Push</button>
+        <button id="rightPushButton" type="button" style="background-color: aquamarine">Right Push</button>
+        <button id="armUpButton" type="button" style="background-color: bisque">Arm Up</button>
+        <button id="armDownButton" type="button" style="background-color: rgb(50 117 199 / 0.99)">Arm Down</button>
+        <button id="handsFlatButton" type="button" style="background-color: rgb(122 199 98 / 0.99)">Hands Flat</button>
+        <button id="handsUprightButton" type="button" style="background-color: chartreuse">Hands Upright</button>
+        <button id="punchButton" type="button" style="background-color: rgb(199 135 15 / 0.99)">Punch</button>
     </section>
-    <script src="main.js">
+    <script src="app.js">
     </script>
 </body>
 </html>
