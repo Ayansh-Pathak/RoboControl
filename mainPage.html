@@ -28,15 +28,11 @@
             border-radius: 8px;
             background-color: rgba(255, 255, 255, 0.9);
         }
-        #connectionPanel[hidden]{
-            display: none;
-        }
         #connectionPanel p{
             margin: 0;
         }
         section[aria-label="Robot controls"]{
             width: 100%;
-            margin-top: auto;
         }
         #angleDialControl{
             box-sizing: border-box;
@@ -185,7 +181,7 @@
         #controls{
             box-sizing: border-box;
             display: grid;
-            grid-template-columns: 7.35% 8.17% 7.84% 7.19% 6.62% 25.33% 9.48% 25.33%;
+            grid-template-columns: 7.35% 8.17% 7.84% 7.19% 6.62% 25.33% 12.17% 25.33%;
             grid-template-rows: repeat(3, minmax(0, 1fr));
             grid-template-areas:
         ". . up . . go . stop"
@@ -353,5 +349,8 @@
     </section>
     <script src="app.js">
     </script>
+<footer>
+    <p> Copyright &copy; Ayansh Pathak</p>
+</footer>
 </body>
 </html>

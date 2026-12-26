@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 
-const CACHE_NAME = 'RoboControl-v2';
+const CACHE_NAME = 'RoboControl-v3';
 const CACHE_PREFIX = 'RoboControl-';
 const GET_METHOD = 'GET';
 const NAVIGATION_MODE = 'navigate';
@@ -19,7 +19,7 @@ const PRECACHE_URLS = [
 ];
 
 /** @type {ServiceWorkerGlobalScope} */
-const serviceWorker = self;
+const serviceWorker = /** @type {any} */ (self);
 
 serviceWorker.addEventListener('install', handleInstall);
 serviceWorker.addEventListener('activate', handleActivate);
@@ -59,13 +59,13 @@ async function activateApplication() {
 function handleFetch(event) {
     const request = event.request;
     const requestUrl = new URL(request.url);
+    const isSameOriginGet = GET_METHOD === request.method
+        && requestUrl.origin === serviceWorker.location.origin;
 
-    if (GET_METHOD !== request.method || requestUrl.origin !== serviceWorker.location.origin) {
-        return;
+    if (isSameOriginGet) {
+        const response = getResponse(request);
+        event.respondWith(response);
     }
-
-    const response = getResponse(request);
-    event.respondWith(response);
 }
 
 /** @param {Request} request @returns {Promise<Response>} */
